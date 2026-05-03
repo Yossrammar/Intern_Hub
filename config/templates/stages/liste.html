@@ -1,0 +1,381 @@
+{% extends 'base.html' %}
+{% block title %}Offres de Stage — InternHub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-bar {
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(13,27,62,0.08);
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+        border: 1px solid var(--border);
+    }
+
+    .search-input-wrapper {
+        position: relative;
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .search-input-icon {
+        position: absolute; left: 1rem; top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted); font-size: 1rem;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 0.65rem 1rem 0.65rem 2.6rem;
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem; color: var(--text);
+        background: #FAFAFA;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+    }
+    .search-input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+        background: white;
+    }
+
+    .filter-select {
+        padding: 0.65rem 1rem;
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem; color: var(--text);
+        background: #FAFAFA; outline: none;
+        cursor: pointer;
+        transition: border-color 0.2s;
+        min-width: 140px;
+    }
+    .filter-select:focus { border-color: var(--gold); }
+
+    .btn-search {
+        background: var(--gold);
+        color: var(--navy);
+        font-weight: 600;
+        border: none; border-radius: 9px;
+        padding: 0.65rem 1.4rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex; align-items: center; gap: 0.4rem;
+        white-space: nowrap;
+    }
+    .btn-search:hover {
+        background: var(--gold-light);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(212,160,23,0.3);
+    }
+
+    .results-header {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap; gap: 0.75rem;
+    }
+
+    .results-count {
+        font-size: 0.875rem; color: var(--text-muted);
+    }
+    .results-count strong { color: var(--navy); }
+
+    .stages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .stage-card {
+        background: white;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 12px rgba(13,27,62,0.06);
+        overflow: hidden;
+        transition: all 0.25s;
+        display: flex; flex-direction: column;
+    }
+    .stage-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(13,27,62,0.12);
+        border-color: rgba(212,160,23,0.3);
+    }
+
+    .card-top {
+        padding: 1.25rem 1.25rem 0;
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .type-badge {
+        display: inline-flex; align-items: center;
+        background: rgba(13,27,62,0.07);
+        color: var(--navy);
+        border-radius: 6px;
+        padding: 0.2rem 0.7rem;
+        font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+    }
+
+    .card-body-inner { padding: 1rem 1.25rem; flex: 1; }
+
+    .card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem; color: var(--navy);
+        margin-bottom: 0.5rem;
+        line-height: 1.35;
+    }
+
+    .card-company {
+        font-size: 0.82rem; color: var(--text-muted);
+        display: flex; align-items: center; gap: 0.3rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .card-desc {
+        font-size: 0.875rem; color: var(--text-muted);
+        line-height: 1.55;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+
+    .card-tags {
+        display: flex; gap: 0.5rem; flex-wrap: wrap;
+        margin-bottom: 1rem;
+    }
+
+    .tag {
+        display: inline-flex; align-items: center; gap: 0.25rem;
+        border-radius: 50px; padding: 0.25rem 0.7rem;
+        font-size: 0.75rem; font-weight: 500;
+    }
+    .tag-green { background: #D1FAE5; color: #065F46; }
+    .tag-red   { background: #FEE2E2; color: #991B1B; }
+    .tag-blue  { background: #DBEAFE; color: #1E40AF; }
+    .tag-gold  { background: rgba(212,160,23,0.1); color: var(--gold); border: 1px solid rgba(212,160,23,0.2); }
+
+    .card-footer-inner {
+        padding: 1rem 1.25rem;
+        border-top: 1px solid var(--border);
+        display: flex; gap: 0.6rem; align-items: center;
+        background: #FAFBFF;
+    }
+
+    .btn-postuler {
+        flex: 1; background: var(--gold); color: var(--navy);
+        font-weight: 700; border: none; border-radius: 8px;
+        padding: 0.6rem 1rem; font-size: 0.875rem;
+        font-family: 'DM Sans', sans-serif;
+        cursor: pointer; transition: all 0.2s;
+        text-decoration: none; display: flex;
+        align-items: center; justify-content: center; gap: 0.4rem;
+    }
+    .btn-postuler:hover {
+        background: var(--gold-light); color: var(--navy);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(212,160,23,0.35);
+    }
+
+    .btn-postuler-done {
+        flex: 1; background: #D1FAE5; color: #065F46;
+        font-weight: 600; border: none; border-radius: 8px;
+        padding: 0.6rem 1rem; font-size: 0.875rem;
+        display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+        cursor: default;
+    }
+
+    .btn-annuler {
+        background: #FEE2E2; color: #DC2626;
+        font-weight: 600; border: none; border-radius: 8px;
+        padding: 0.6rem 0.9rem; font-size: 0.85rem;
+        font-family: 'DM Sans', sans-serif;
+        cursor: pointer; transition: all 0.2s;
+        text-decoration: none; display: flex;
+        align-items: center; justify-content: center; gap: 0.3rem;
+    }
+    .btn-annuler:hover { background: #DC2626; color: white; }
+
+    .empty-state {
+        text-align: center; padding: 4rem 2rem;
+        background: white; border-radius: 16px;
+        border: 1px solid var(--border);
+    }
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .empty-state h3 { font-family: 'Playfair Display', serif; color: var(--navy); margin-bottom: 0.5rem; }
+    .empty-state p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* Pagination */
+    .ih-pagination {
+        display: flex; justify-content: center; gap: 0.4rem; margin-top: 2.5rem;
+    }
+    .ih-pagination a, .ih-pagination span {
+        display: flex; align-items: center; justify-content: center;
+        width: 38px; height: 38px;
+        border-radius: 8px; font-size: 0.875rem; font-weight: 500;
+        text-decoration: none; transition: all 0.2s;
+    }
+    .ih-pagination a { color: var(--text); border: 1px solid var(--border); background: white; }
+    .ih-pagination a:hover { border-color: var(--gold); color: var(--gold); }
+    .ih-pagination .current {
+        background: var(--gold); color: var(--navy);
+        font-weight: 700; border: none;
+    }
+    .ih-pagination .disabled { color: var(--text-muted); border: 1px solid var(--border); background: #FAFAFA; cursor: default; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<div style="margin-bottom:1.75rem;">
+    <h1 class="ih-page-title">Offres de Stage</h1>
+    <p class="ih-page-subtitle">Explorez les opportunités et postulez en un clic</p>
+</div>
+
+<!-- Search Bar -->
+<form method="GET" action="{% url 'liste_stages' %}">
+    <div class="search-bar">
+        <div class="search-input-wrapper">
+            <i class="bi bi-search search-input-icon"></i>
+            <input type="text" name="q" class="search-input"
+                   placeholder="Rechercher par titre, entreprise, localisation..."
+                   value="{{ request.GET.q }}">
+        </div>
+
+        <select name="type" class="filter-select">
+            <option value="">Tous les types</option>
+            <option value="PFE" {% if request.GET.type == 'PFE' %}selected{% endif %}>PFE</option>
+            <option value="ETE" {% if request.GET.type == 'ETE' %}selected{% endif %}>Été</option>
+        </select>
+
+        <select name="paye" class="filter-select">
+            <option value="">Rémunération</option>
+            <option value="1" {% if request.GET.paye == '1' %}selected{% endif %}>Rémunéré</option>
+            <option value="0" {% if request.GET.paye == '0' %}selected{% endif %}>Non rémunéré</option>
+        </select>
+
+        <button type="submit" class="btn-search">
+            <i class="bi bi-funnel"></i> Filtrer
+        </button>
+
+        {% if request.GET.q or request.GET.type or request.GET.paye %}
+        <a href="{% url 'liste_stages' %}" style="color:var(--text-muted);font-size:0.85rem;text-decoration:none;white-space:nowrap;">
+            <i class="bi bi-x-circle"></i> Effacer
+        </a>
+        {% endif %}
+    </div>
+</form>
+
+<!-- Results count -->
+<div class="results-header">
+    <div class="results-count">
+        <strong>{{ stages|length }}</strong> offre{% if stages|length != 1 %}s{% endif %} trouvée{% if stages|length != 1 %}s{% endif %}
+    </div>
+</div>
+
+<!-- Stages Grid -->
+{% if stages %}
+<div class="stages-grid">
+    {% for stage in stages %}
+    <div class="stage-card">
+        <div class="card-top">
+            <span class="type-badge">
+                {% if stage.type_stage == 'PFE' %}📚 PFE{% else %}☀️ Été{% endif %}
+            </span>
+            {% if stage.pre_embauche %}
+                <span class="tag tag-gold"><i class="bi bi-star-fill"></i> Pré-embauche</span>
+            {% endif %}
+        </div>
+
+        <div class="card-body-inner">
+            <h3 class="card-title">{{ stage.titre }}</h3>
+
+            <div class="card-company">
+                <i class="bi bi-building"></i>
+                {% if stage.societe.societe %}
+                    {{ stage.societe.societe.nom }}
+                {% else %}
+                    {{ stage.societe.username }}
+                {% endif %}
+                &nbsp;·&nbsp;
+                <i class="bi bi-geo-alt"></i> {{ stage.localisation }}
+            </div>
+
+            <p class="card-desc">{{ stage.description }}</p>
+
+            <div class="card-tags">
+                {% if stage.est_paye %}
+                    <span class="tag tag-green"><i class="bi bi-cash"></i> Rémunéré</span>
+                {% else %}
+                    <span class="tag tag-red"><i class="bi bi-x-circle"></i> Non rémunéré</span>
+                {% endif %}
+                <span class="tag tag-blue"><i class="bi bi-geo-alt"></i> {{ stage.localisation }}</span>
+            </div>
+        </div>
+
+        <div class="card-footer-inner">
+            {% if stage.id in candidatures_ids %}
+                <span class="btn-postuler-done">
+                    <i class="bi bi-check-circle-fill"></i> Déjà postulé
+                </span>
+                <a href="{% url 'annuler_postulation' stage.id %}" class="btn-annuler"
+                   onclick="return confirm('Annuler votre candidature ?')">
+                    <i class="bi bi-trash"></i> Retirer
+                </a>
+            {% else %}
+                <a href="{% url 'postuler_stage' stage.id %}" class="btn-postuler"
+                   onclick="return confirm('Confirmer votre candidature ?')">
+                    <i class="bi bi-send"></i> Postuler
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<div class="ih-pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+            <i class="bi bi-chevron-left"></i>
+        </a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+            <span class="current">{{ num }}</span>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    {% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h3>Aucune offre trouvée</h3>
+    <p>Essayez de modifier vos critères de recherche ou revenez plus tard.</p>
+</div>
+{% endif %}
+
+{% endblock %}

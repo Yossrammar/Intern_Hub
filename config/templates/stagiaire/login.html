@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Stagiaire — InternHub</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #D4A017; --gold-light: #F4C430;
+            --navy: #0D1B3E; --navy-mid: #1A2F5E;
+            --white: #FFFFFF; --bg: #F5F7FA;
+            --text: #1F2937; --text-muted: #6B7280;
+            --border: #E5E7EB;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ih-navbar {
+            background: var(--navy);
+            padding: 0 2rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+        }
+        .ih-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--white); text-decoration: none; }
+        .ih-brand span { color: var(--gold); }
+
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+            position: relative;
+        }
+
+        .auth-wrapper::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 40vh;
+            background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+            z-index: 0;
+        }
+
+        .auth-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(13,27,62,0.15);
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.4s ease both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+            padding: 2rem 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 30px;
+            background: var(--white);
+            border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+        }
+
+        .auth-icon {
+            width: 64px; height: 64px;
+            border-radius: 16px;
+            background: rgba(212,160,23,0.15);
+            border: 2px solid rgba(212,160,23,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+        }
+
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .auth-subtitle {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .auth-body { padding: 2rem; }
+
+        .form-group { margin-bottom: 1.25rem; }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: #FAFAFA;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            outline: none;
+        }
+        .form-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212,160,23,0.12);
+            background: var(--white);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 0.85rem;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            box-shadow: 0 4px 16px rgba(212,160,23,0.3);
+            margin-top: 0.5rem;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(212,160,23,0.4);
+        }
+
+        .auth-divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 1px;
+            background: var(--border);
+            z-index: 0;
+        }
+        .auth-divider span {
+            background: var(--white);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-link-row {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        .auth-link-row a {
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-link-row a:hover { text-decoration: underline; }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.25rem;
+        }
+        .back-link a {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            position: relative; z-index: 1;
+        }
+        .back-link a:hover { color: var(--gold); }
+
+        .alert-error {
+            background: #FEE2E2; color: #991B1B;
+            border: 1px solid #FCA5A5;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(212,160,23,0.1);
+            border: 1px solid rgba(212,160,23,0.25);
+            border-radius: 50px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .ih-footer {
+            background: var(--navy);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.8rem;
+        }
+        .ih-footer span { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+<nav class="ih-navbar">
+    <a href="/" class="ih-brand">Intern<span>Hub</span></a>
+    <a href="/" style="color:rgba(255,255,255,0.6);font-size:0.85rem;text-decoration:none;">
+        <i class="bi bi-arrow-left"></i> Retour à l'accueil
+    </a>
+</nav>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">👤</div>
+            <h1 class="auth-title">Connexion Stagiaire</h1>
+            <p class="auth-subtitle">Accédez à votre espace personnel</p>
+        </div>
+
+        <div class="auth-body">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert-error">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label">Nom d'utilisateur</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-person input-icon"></i>
+                        <input type="text" name="username" class="form-input" placeholder="Votre username" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Mot de passe</label>
+                    <div class="input-wrapper">
+                        <i class="bi bi-lock input-icon"></i>
+                        <input type="password" name="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>ou</span></div>
+
+            <div class="auth-link-row">
+                Pas encore de compte ?
+                <a href="{% url 'signup_stagiaire' %}">Créer un compte stagiaire</a>
+            </div>
+
+            <div class="auth-link-row" style="margin-top:0.75rem;">
+                Vous êtes une entreprise ?
+                <a href="{% url 'login_societe' %}">Connexion entreprise</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="ih-footer">
+    © 2026 Intern<span>Hub</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

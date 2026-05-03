@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Modifier le Stage — InternHub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-page-header { display:flex;align-items:center;gap:1rem;margin-bottom:2rem; }
+    .back-btn { width:40px;height:40px;border-radius:10px;background:white;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:all 0.2s;font-size:1.1rem;box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+    .back-btn:hover { border-color:var(--gold);color:var(--gold); }
+    .form-card { background:white;border-radius:16px;border:1px solid var(--border);box-shadow:0 4px 24px rgba(13,27,62,0.08);overflow:hidden;max-width:680px;margin:0 auto; }
+    .form-card-header { background:linear-gradient(135deg,var(--navy),var(--navy-mid));padding:1.75rem 2rem;display:flex;align-items:center;gap:1rem; }
+    .form-header-icon { width:48px;height:48px;border-radius:12px;background:rgba(212,160,23,0.15);border:2px solid rgba(212,160,23,0.3);display:flex;align-items:center;justify-content:center;font-size:1.4rem; }
+    .form-header-title { font-family:'Playfair Display',serif;font-size:1.35rem;color:white; }
+    .form-header-sub { color:rgba(255,255,255,0.6);font-size:0.82rem;margin-top:0.1rem; }
+    .form-card-body { padding:2rem; }
+    .ih-form input[type="text"],.ih-form input[type="url"],.ih-form input[type="date"],.ih-form input[type="number"],.ih-form input[type="email"],.ih-form select,.ih-form textarea { width:100%;padding:0.7rem 1rem;border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.9rem;color:var(--text);background:#FAFAFA;transition:border-color 0.2s,box-shadow 0.2s,background 0.2s;outline:none; }
+    .ih-form textarea { min-height:120px;resize:vertical; }
+    .ih-form input:focus,.ih-form select:focus,.ih-form textarea:focus { border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,0.12);background:white; }
+    .ih-form p { margin-bottom:1.25rem; }
+    .ih-form label { display:block;font-weight:500;font-size:0.875rem;color:var(--text);margin-bottom:0.45rem; }
+    .ih-form input[type="checkbox"] { width:18px;height:18px;accent-color:var(--gold);cursor:pointer;margin-right:0.5rem; }
+    .ih-form .helptext { font-size:0.78rem;color:var(--text-muted);margin-top:0.2rem;display:block; }
+    .ih-form ul.errorlist { list-style:none;padding:0;margin-top:0.3rem; }
+    .ih-form ul.errorlist li { color:#DC2626;font-size:0.78rem; }
+    .form-actions { display:flex;gap:0.75rem;justify-content:flex-end;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border); }
+    .btn-cancel { background:white;color:var(--text-muted);border:1.5px solid var(--border);border-radius:9px;padding:0.7rem 1.5rem;font-size:0.9rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.4rem; }
+    .btn-cancel:hover { border-color:var(--text-muted);color:var(--text); }
+    .btn-save { background:var(--gold);color:var(--navy);border:none;border-radius:9px;padding:0.7rem 2rem;font-size:0.9rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 14px rgba(212,160,23,0.3);display:inline-flex;align-items:center;gap:0.4rem; }
+    .btn-save:hover { background:var(--gold-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(212,160,23,0.4); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="form-page-header">
+    <a href="{% url 'dashboard' %}" class="back-btn"><i class="bi bi-arrow-left"></i></a>
+    <div>
+        <h1 class="ih-page-title">Modifier l'offre</h1>
+        <p class="ih-page-subtitle" style="margin-bottom:0">Mettez à jour les informations du stage</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <div class="form-card-header">
+        <div class="form-header-icon">✏️</div>
+        <div>
+            <div class="form-header-title">Modifier le stage</div>
+            <div class="form-header-sub">Modifiez les champs et sauvegardez</div>
+        </div>
+    </div>
+    <div class="form-card-body">
+        <form method="POST" class="ih-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <a href="{% url 'dashboard' %}" class="btn-cancel"><i class="bi bi-x"></i> Annuler</a>
+                <button type="submit" class="btn-save"><i class="bi bi-check-lg"></i> Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
