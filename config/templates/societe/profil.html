@@ -1,0 +1,201 @@
+{% extends 'base.html' %}
+{% block title %}Profil Entreprise — InternHub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profil-grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start; }
+
+    /* Sidebar */
+    .side-id-card {
+        background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+        border-radius: 16px; padding: 2rem 1.5rem; text-align: center;
+        position: relative; overflow: hidden; margin-bottom: 1.25rem;
+    }
+    .side-id-card::before { content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(212,160,23,0.12) 0%,transparent 70%);border-radius:50%; }
+    .company-logo-wrap { width: 80px; height: 80px; border-radius: 16px; margin: 0 auto 1rem; overflow: hidden; border: 2px solid rgba(212,160,23,0.3); background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+    .company-logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .company-logo-placeholder { color: var(--gold); }
+    .company-logo-placeholder svg { width: 32px; height: 32px; }
+    .company-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: white; margin-bottom: 0.25rem; }
+    .company-sector { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(212,160,23,0.15); border: 1px solid rgba(212,160,23,0.25); border-radius: 50px; padding: 0.25rem 0.85rem; font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-top: 0.5rem; }
+
+    .info-card { background: white; border-radius: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .info-card-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--navy); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.4rem; }
+    .info-card-title svg { color: var(--gold); width: 16px; height: 16px; }
+    .info-row { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.8rem; font-size: 0.875rem; }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-row svg { width: 15px; height: 15px; color: var(--text-3); margin-top: 2px; flex-shrink: 0; }
+    .info-lbl { color: var(--text-3); font-size: 0.75rem; }
+    .info-val { color: var(--text); font-weight: 500; }
+    .info-val a { color: var(--gold); text-decoration: none; }
+    .info-val a:hover { text-decoration: underline; }
+
+    /* Main edit */
+    .edit-card { background: white; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .edit-header { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); padding: 1.75rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    .edit-header-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(212,160,23,0.15); border: 2px solid rgba(212,160,23,0.3); display: flex; align-items: center; justify-content: center; }
+    .edit-header-icon svg { width: 22px; height: 22px; color: var(--gold); }
+    .edit-header-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: white; }
+    .edit-header-sub { color: rgba(255,255,255,0.55); font-size: 0.82rem; margin-top: 0.1rem; }
+    .edit-body { padding: 2rem; }
+
+    /* Logo preview */
+    .logo-upload-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; margin-bottom: 1.1rem; transition: border-color 0.2s; cursor: pointer; }
+    .logo-upload-zone:hover { border-color: var(--gold); }
+    .logo-preview { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; margin: 0 auto 0.75rem; display: block; }
+    .logo-upload-icon { width: 48px; height: 48px; background: var(--navy-light); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; }
+    .logo-upload-icon svg { width: 22px; height: 22px; color: var(--text-3); }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .btn-save { background: var(--gold); color: var(--navy); border: none; border-radius: 9px; padding: 0.7rem 2rem; font-size: 0.9rem; font-weight: 700; font-family: 'Inter', sans-serif; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(212,160,23,0.25); display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn-save svg { width: 16px; height: 16px; }
+    .btn-save:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .back-btn { width: 38px; height: 38px; border-radius: 9px; background: white; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-2); text-decoration: none; transition: all 0.18s; }
+    .back-btn svg { width: 16px; height: 16px; }
+    .back-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    @media(max-width:768px){ .profil-grid{grid-template-columns:1fr;} .form-row-2{grid-template-columns:1fr;} }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.75rem;">
+    <a href="{% url 'dashboard' %}" class="back-btn"><i data-lucide="arrow-left"></i></a>
+    <div>
+        <h1 class="pg-title">Profil Entreprise</h1>
+        <p class="pg-sub">Gérez les informations de votre entreprise</p>
+    </div>
+</div>
+
+<div class="profil-grid">
+
+    <!-- SIDEBAR -->
+    <div>
+        <div class="side-id-card">
+            <div class="company-logo-wrap">
+                {% if societe.logo %}
+                    <img src="{{ societe.logo.url }}" alt="Logo">
+                {% else %}
+                    <div class="company-logo-placeholder"><i data-lucide="building-2"></i></div>
+                {% endif %}
+            </div>
+            <div class="company-name">{{ societe.nom }}</div>
+            <div><span class="company-sector"><i data-lucide="tag"></i> {{ societe.secteur }}</span></div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-title"><i data-lucide="info"></i> Informations</div>
+            <div class="info-row">
+                <i data-lucide="phone"></i>
+                <div><div class="info-lbl">Téléphone</div><div class="info-val">{{ societe.telephone }}</div></div>
+            </div>
+            {% if societe.site_web %}
+            <div class="info-row">
+                <i data-lucide="globe"></i>
+                <div><div class="info-lbl">Site web</div><div class="info-val"><a href="{{ societe.site_web }}" target="_blank">{{ societe.site_web }}</a></div></div>
+            </div>
+            {% endif %}
+            <div class="info-row">
+                <i data-lucide="align-left"></i>
+                <div><div class="info-lbl">Description</div><div class="info-val" style="font-size:0.82rem;line-height:1.5;">{{ societe.description|truncatechars:100 }}</div></div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-title"><i data-lucide="user-circle"></i> Compte</div>
+            <div class="info-row">
+                <i data-lucide="at-sign"></i>
+                <div><div class="info-lbl">Identifiant</div><div class="info-val">{{ user.username }}</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="edit-card">
+        <div class="edit-header">
+            <div class="edit-header-icon"><i data-lucide="pencil"></i></div>
+            <div>
+                <div class="edit-header-title">Modifier le profil</div>
+                <div class="edit-header-sub">Mettez à jour les informations de votre entreprise</div>
+            </div>
+        </div>
+        <div class="edit-body">
+            <form method="POST" enctype="multipart/form-data" class="dj-form">
+                {% csrf_token %}
+
+                <!-- Logo upload -->
+                <div style="margin-bottom:1.5rem;">
+                    <label class="flabel"><i data-lucide="image" style="width:14px;height:14px;vertical-align:middle;margin-right:4px;"></i> Logo de l'entreprise</label>
+                    <div class="logo-upload-zone" onclick="document.getElementById('logoInput').click()">
+                        {% if societe.logo %}
+                            <img src="{{ societe.logo.url }}" class="logo-preview" id="logoPreview">
+                            <p style="font-size:0.82rem;color:var(--text-3);">Cliquer pour changer</p>
+                        {% else %}
+                            <div class="logo-upload-icon"><i data-lucide="upload-cloud"></i></div>
+                            <p style="font-weight:600;font-size:0.875rem;color:var(--text-2);margin-bottom:0.25rem;">Uploader votre logo</p>
+                            <p style="font-size:0.78rem;color:var(--text-3);">PNG, JPG, SVG — max 2MB</p>
+                        {% endif %}
+                    </div>
+                    <div style="display:none;">{{ form.logo }}</div>
+                    <script>
+                        document.getElementById('id_logo').id = 'logoInput';
+                        document.getElementById('logoInput').addEventListener('change', function(e) {
+                            if(e.target.files[0]) {
+                                const r = new FileReader();
+                                r.onload = function(ev) {
+                                    let img = document.getElementById('logoPreview');
+                                    if(!img) { img = document.createElement('img'); img.id = 'logoPreview'; img.className = 'logo-preview'; document.querySelector('.logo-upload-zone').prepend(img); }
+                                    img.src = ev.target.result;
+                                }
+                                r.readAsDataURL(e.target.files[0]);
+                            }
+                        });
+                    </script>
+                </div>
+
+                <!-- Nom + Secteur -->
+                <div class="form-row-2" style="margin-bottom:1.1rem;">
+                    <div>
+                        <label class="flabel">Nom de l'entreprise</label>
+                        {{ form.nom }}
+                    </div>
+                    <div>
+                        <label class="flabel">Secteur d'activité</label>
+                        {{ form.secteur }}
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div style="margin-bottom:1.1rem;">
+                    <label class="flabel">Description</label>
+                    {{ form.description }}
+                </div>
+
+                <!-- Site + Téléphone -->
+                <div class="form-row-2" style="margin-bottom:1.1rem;">
+                    <div>
+                        <label class="flabel">Site web</label>
+                        {{ form.site_web }}
+                    </div>
+                    <div>
+                        <label class="flabel">Téléphone</label>
+                        {{ form.telephone }}
+                    </div>
+                </div>
+
+                <div style="text-align:right;padding-top:1.25rem;border-top:1px solid var(--border);">
+                    <button type="submit" class="btn-save">
+                        <i data-lucide="save"></i> Sauvegarder
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>lucide.createIcons();</script>
+{% endblock %}

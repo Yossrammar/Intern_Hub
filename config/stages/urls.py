@@ -16,12 +16,11 @@ urlpatterns = [
     # SOCIETE
     path('societe/signup/', views.signup_societe, name='signup_societe'),
     path('societe/login/', views.login_societe, name='login_societe'),
+    path('societe/profil/', views.profil_societe, name='profil_societe'),  # ✅ NOUVEAU
     path('dashboard/', views.dashboard, name='dashboard'),
     path('ajouter/', views.ajouter_stage, name='ajouter_stage'),
     path('modifier/<int:id>/', views.modifier_stage, name='modifier_stage'),
     path('supprimer/<int:id>/', views.supprimer_stage, name='supprimer_stage'),
     path('candidatures/', views.voir_candidatures, name='candidatures'),
-
-    # ✅ NOUVELLE ROUTE : changer statut candidature
     path('candidatures/<int:id>/statut/', views.changer_statut_candidature, name='changer_statut_candidature'),
 ]

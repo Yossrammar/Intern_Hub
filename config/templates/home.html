@@ -1,648 +1,353 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InternHub — Connecter les stagiaires aux entreprises</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <style>
-        :root {
-            --gold: #D4A017;
-            --gold-light: #F4C430;
-            --navy: #0D1B3E;
-            --navy-mid: #1A2F5E;
-            --white: #FFFFFF;
-            --bg: #F5F7FA;
-            --text: #1F2937;
-            --text-muted: #6B7280;
-        }
+        :root { --gold:#D4A017;--gold-light:#F4C430;--navy:#0D1B3E;--navy-mid:#1A2F5E;--white:#fff;--bg:#F7F8FC;--text:#0F172A;--text-2:#475569;--text-3:#94A3B8;--border:#E2E8F0; }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* NAVBAR */
+        nav{background:rgba(13,27,62,0.97);backdrop-filter:blur(12px);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.06);}
+        .brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:white;text-decoration:none;}
+        .brand span{color:var(--gold);}
+        .nav-links{display:flex;gap:0.5rem;align-items:center;}
+        .btn-nav{display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;border-radius:8px;font-size:0.82rem;font-weight:500;text-decoration:none;transition:all 0.18s;font-family:'Inter',sans-serif;}
+        .btn-nav svg{width:14px;height:14px;}
+        .btn-outline{color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.18);background:transparent;}
+        .btn-outline:hover{color:white;border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.06);}
+        .btn-gold-nav{background:var(--gold);color:var(--navy);font-weight:700;}
+        .btn-gold-nav:hover{background:var(--gold-light);color:var(--navy);}
 
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+        /* HERO */
+        .hero{min-height:100vh;background:linear-gradient(135deg,#060f28 0%,var(--navy) 50%,#0a1a3d 100%);display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden;}
+        .hero-glow-1{position:absolute;top:-100px;right:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(212,160,23,0.08) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+        .hero-glow-2{position:absolute;bottom:-150px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(26,47,94,0.6) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+        .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;max-width:1200px;margin:0 auto;padding:5rem 2rem;}
+        .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.25);border-radius:50px;padding:0.3rem 0.9rem;font-size:0.78rem;font-weight:600;color:var(--gold);margin-bottom:1.5rem;animation:fadeUp 0.6s ease both;}
+        .hero-tag svg{width:13px;height:13px;}
+        .hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4.5vw,3.6rem);color:white;line-height:1.15;margin-bottom:1.25rem;animation:fadeUp 0.6s 0.1s ease both;}
+        .hero-h1 em{color:var(--gold);font-style:italic;}
+        .hero-desc{color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.75;margin-bottom:2.5rem;animation:fadeUp 0.6s 0.2s ease both;}
+        .hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;animation:fadeUp 0.6s 0.3s ease both;}
+        .btn-hero{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 1.75rem;border-radius:10px;font-weight:600;font-size:0.95rem;transition:all 0.2s;text-decoration:none;font-family:'Inter',sans-serif;}
+        .btn-hero svg{width:16px;height:16px;}
+        .btn-hero-primary{background:var(--gold);color:var(--navy);box-shadow:0 4px 20px rgba(212,160,23,0.3);}
+        .btn-hero-primary:hover{background:var(--gold-light);color:var(--navy);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,160,23,0.4);}
+        .btn-hero-ghost{background:rgba(255,255,255,0.06);color:white;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(4px);}
+        .btn-hero-ghost:hover{background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.3);}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
 
-        /* ── NAVBAR ── */
-        .ih-navbar {
-            background: rgba(13,27,62,0.97);
-            backdrop-filter: blur(10px);
-            padding: 0 2rem;
-            height: 68px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
-        }
+        /* Hero visual */
+        .hero-visual{display:flex;justify-content:center;animation:fadeUp 0.7s 0.4s ease both;}
+        .cards-stack{position:relative;width:340px;height:380px;}
+        .mock-card{background:rgba(255,255,255,0.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.5rem;position:absolute;}
+        .mc-1{width:300px;top:0;left:0;animation:float1 4s ease-in-out infinite;}
+        .mc-2{width:260px;bottom:0;right:0;animation:float2 5s ease-in-out infinite;}
+        @keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+        @keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+        .mc-type{font-size:0.7rem;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.3rem;}
+        .mc-type svg{width:11px;height:11px;}
+        .mc-title{font-family:'Playfair Display',serif;font-size:1rem;color:white;margin-bottom:0.5rem;}
+        .mc-tags{display:flex;gap:0.4rem;flex-wrap:wrap;}
+        .mc-tag{background:rgba(212,160,23,0.15);color:var(--gold);border-radius:50px;padding:0.15rem 0.6rem;font-size:0.7rem;font-weight:500;}
+        .mc-status{display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:#86EFAC;margin-top:0.75rem;}
+        .mc-status svg{width:12px;height:12px;}
 
-        .ih-brand {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.65rem;
-            color: var(--white);
-            text-decoration: none;
-        }
-        .ih-brand span { color: var(--gold); }
+        /* STATS */
+        .stats-strip{background:white;border-bottom:1px solid var(--border);padding:2rem;}
+        .stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center;}
+        .stat-sep{border-right:1px solid var(--border);}
+        .stat-sep:last-child{border:none;}
+        .stat-n{font-family:'Playfair Display',serif;font-size:2.25rem;color:var(--navy);}
+        .stat-n span{color:var(--gold);}
+        .stat-l{font-size:0.85rem;color:var(--text-2);margin-top:0.2rem;}
 
-        .nav-links { display: flex; gap: 0.75rem; align-items: center; }
+        /* SECTIONS */
+        .section{padding:5rem 2rem;}
+        .section-inner{max-width:1200px;margin:0 auto;}
+        .sec-pill{display:inline-block;background:rgba(212,160,23,0.1);color:var(--gold);border-radius:50px;padding:0.28rem 0.9rem;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem;}
+        .sec-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:0.5rem;}
+        .sec-desc{color:var(--text-2);font-size:0.95rem;max-width:520px;}
 
-        .btn-nav-gold {
-            background: var(--gold);
-            color: var(--navy);
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            padding: 0.5rem 1.2rem;
-            font-size: 0.875rem;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .btn-nav-gold:hover { background: var(--gold-light); color: var(--navy); transform: translateY(-1px); }
+        /* HOW IT WORKS */
+        .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+        .step{background:white;border-radius:16px;padding:2rem;border:1px solid var(--border);position:relative;transition:all 0.2s;}
+        .step:hover{border-color:rgba(212,160,23,0.3);box-shadow:0 8px 32px rgba(212,160,23,0.08);transform:translateY(-3px);}
+        .step-num{position:absolute;top:1.25rem;right:1.5rem;font-family:'Playfair Display',serif;font-size:2.5rem;color:rgba(212,160,23,0.12);font-weight:700;line-height:1;}
+        .step-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;}
+        .step-icon svg{width:22px;height:22px;color:var(--navy);}
+        .step-t{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:0.6rem;}
+        .step-d{color:var(--text-2);font-size:0.875rem;line-height:1.65;}
 
-        .btn-nav-outline {
-            background: transparent;
-            color: var(--white);
-            font-weight: 500;
-            border: 1.5px solid rgba(255,255,255,0.3);
-            border-radius: 8px;
-            padding: 0.5rem 1.2rem;
-            font-size: 0.875rem;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .btn-nav-outline:hover { border-color: var(--gold); color: var(--gold); }
+        /* FEEDBACK SECTION */
+        .feedback-section{background:linear-gradient(135deg,var(--navy),var(--navy-mid));padding:5rem 2rem;position:relative;overflow:hidden;}
+        .feedback-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(212,160,23,0.06) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+        .fb-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1;}
+        .fb-header{display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:start;margin-bottom:3rem;}
+        .fb-sec-pill{display:inline-block;background:rgba(212,160,23,0.15);color:var(--gold);border-radius:50px;padding:0.28rem 0.9rem;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.75rem;border:1px solid rgba(212,160,23,0.25);}
+        .fb-title{font-family:'Playfair Display',serif;font-size:2rem;color:white;margin-bottom:0.5rem;}
+        .fb-title em{color:var(--gold);font-style:italic;}
+        .fb-desc{color:rgba(255,255,255,0.55);font-size:0.9rem;line-height:1.7;}
 
-        /* ── HERO ── */
-        .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0a1628 100%);
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            padding-top: 68px;
-        }
+        /* Feedback write form */
+        .fb-form-card{background:rgba(255,255,255,0.06);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.75rem;}
+        .fb-form-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:white;margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;}
+        .fb-form-title svg{width:18px;height:18px;color:var(--gold);}
+        .fb-label{display:block;font-size:0.78rem;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.04em;}
+        .fb-input{width:100%;padding:0.65rem 0.9rem;border:1.5px solid rgba(255,255,255,0.12);border-radius:9px;font-family:'Inter',sans-serif;font-size:0.875rem;color:white;background:rgba(255,255,255,0.06);transition:border-color 0.18s,box-shadow 0.18s;outline:none;}
+        .fb-input::placeholder{color:rgba(255,255,255,0.35);}
+        .fb-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,0.12);}
+        textarea.fb-input{resize:vertical;min-height:90px;}
+        select.fb-input option{background:var(--navy);color:white;}
+        .star-input{display:flex;gap:0.4rem;margin-bottom:1rem;}
+        .star-btn{background:none;border:none;font-size:1.5rem;cursor:pointer;color:rgba(255,255,255,0.25);transition:color 0.15s;padding:0;}
+        .star-btn:hover,.star-btn.on{color:var(--gold);}
+        .btn-submit-fb{width:100%;background:var(--gold);color:var(--navy);font-weight:700;border:none;border-radius:9px;padding:0.75rem;font-size:0.9rem;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:1rem;}
+        .btn-submit-fb svg{width:16px;height:16px;}
+        .btn-submit-fb:hover{background:var(--gold-light);transform:translateY(-1px);}
+        .login-prompt{text-align:center;padding:1.5rem;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.15);border-radius:12px;color:rgba(255,255,255,0.5);font-size:0.875rem;}
+        .login-prompt a{color:var(--gold);font-weight:600;text-decoration:none;}
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
-            border-radius: 50%;
-        }
+        /* Reviews grid */
+        .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem;}
+        .review-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1.5rem;transition:all 0.2s;}
+        .review-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(212,160,23,0.2);}
+        .stars{color:var(--gold);font-size:0.9rem;letter-spacing:1px;margin-bottom:0.75rem;}
+        .review-msg{color:rgba(255,255,255,0.7);font-size:0.875rem;line-height:1.65;margin-bottom:1rem;font-style:italic;}
+        .reviewer{display:flex;align-items:center;gap:0.75rem;}
+        .rev-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;color:var(--navy);flex-shrink:0;}
+        .rev-name{font-weight:600;color:white;font-size:0.875rem;}
+        .rev-role{font-size:0.75rem;color:rgba(255,255,255,0.4);}
+        .rev-badge{display:inline-flex;align-items:center;gap:0.25rem;background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.2);border-radius:50px;padding:0.15rem 0.6rem;font-size:0.7rem;font-weight:600;color:var(--gold);margin-top:0.25rem;}
 
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -15%;
-            left: -5%;
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(212,160,23,0.07) 0%, transparent 70%);
-            border-radius: 50%;
-        }
+        /* CTA */
+        .cta-section{padding:5rem 2rem;text-align:center;background:white;}
+        .cta-inner{max-width:640px;margin:0 auto;}
+        .cta-title{font-family:'Playfair Display',serif;font-size:2.25rem;color:var(--navy);margin-bottom:1rem;}
+        .cta-title em{color:var(--gold);font-style:italic;}
+        .cta-desc{color:var(--text-2);font-size:0.95rem;margin-bottom:2.5rem;}
+        .cta-btns{display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;}
 
-        /* Geometric decorations */
-        .hero-geo {
-            position: absolute;
-            border: 1px solid rgba(212,160,23,0.15);
-            border-radius: 50%;
-            animation: rotate 20s linear infinite;
-        }
-        .hero-geo-1 { width: 300px; height: 300px; top: 10%; right: 5%; }
-        .hero-geo-2 { width: 180px; height: 180px; top: 20%; right: 12%; animation-duration: 30s; animation-direction: reverse; }
+        /* FOOTER */
+        footer{background:#060f28;color:rgba(255,255,255,0.4);text-align:center;padding:2rem;font-size:0.8rem;}
+        footer span{color:var(--gold);}
 
-        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 4rem;
-        }
-
-        .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(212,160,23,0.15);
-            border: 1px solid rgba(212,160,23,0.3);
-            border-radius: 50px;
-            padding: 0.35rem 1rem;
-            font-size: 0.8rem;
-            color: var(--gold);
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-            animation: fadeUp 0.6s ease both;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2.5rem, 5vw, 3.8rem);
-            color: var(--white);
-            line-height: 1.15;
-            margin-bottom: 1.25rem;
-            animation: fadeUp 0.6s 0.1s ease both;
-        }
-
-        .hero-title em {
-            color: var(--gold);
-            font-style: italic;
-        }
-
-        .hero-desc {
-            color: rgba(255,255,255,0.65);
-            font-size: 1.05rem;
-            line-height: 1.7;
-            margin-bottom: 2.5rem;
-            animation: fadeUp 0.6s 0.2s ease both;
-        }
-
-        .hero-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            animation: fadeUp 0.6s 0.3s ease both;
-        }
-
-        .btn-hero-primary {
-            background: var(--gold);
-            color: var(--navy);
-            font-weight: 700;
-            border: none;
-            border-radius: 10px;
-            padding: 0.85rem 2rem;
-            font-size: 1rem;
-            transition: all 0.25s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 6px 24px rgba(212,160,23,0.35);
-        }
-        .btn-hero-primary:hover {
-            background: var(--gold-light);
-            color: var(--navy);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 32px rgba(212,160,23,0.45);
-        }
-
-        .btn-hero-secondary {
-            background: rgba(255,255,255,0.08);
-            color: var(--white);
-            font-weight: 500;
-            border: 1.5px solid rgba(255,255,255,0.25);
-            border-radius: 10px;
-            padding: 0.85rem 2rem;
-            font-size: 1rem;
-            transition: all 0.25s;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            backdrop-filter: blur(4px);
-        }
-        .btn-hero-secondary:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(212,160,23,0.08);
-        }
-
-        /* Hero Visual Side */
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: fadeUp 0.6s 0.4s ease both;
-        }
-
-        .hero-card-stack {
-            position: relative;
-            width: 340px;
-            height: 400px;
-        }
-
-        .floating-card {
-            background: rgba(255,255,255,0.07);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 16px;
-            padding: 1.5rem;
-            position: absolute;
-            transition: transform 0.3s;
-        }
-
-        .fc-1 {
-            width: 280px; top: 0; left: 0;
-            animation: float1 4s ease-in-out infinite;
-        }
-        .fc-2 {
-            width: 240px; bottom: 20px; right: 0;
-            animation: float2 5s ease-in-out infinite;
-        }
-
-        @keyframes float1 {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-        @keyframes float2 {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(10px); }
-        }
-
-        .fc-label {
-            font-size: 0.72rem;
-            color: var(--gold);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.6rem;
-        }
-
-        .fc-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.05rem;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-        }
-
-        .fc-meta {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .fc-tag {
-            background: rgba(212,160,23,0.2);
-            color: var(--gold);
-            border-radius: 50px;
-            padding: 0.2rem 0.7rem;
-            font-size: 0.72rem;
-            font-weight: 500;
-        }
-
-        .fc-avatar-row {
-            display: flex;
-            gap: 0.4rem;
-            margin-top: 0.75rem;
-        }
-
-        .fc-avatar {
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--navy);
-        }
-
-        /* ── STATS BAR ── */
-        .stats-bar {
-            background: var(--white);
-            border-bottom: 1px solid #E5E7EB;
-            padding: 2.5rem 2rem;
-        }
-
-        .stats-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            text-align: center;
-        }
-
-        .stat-item { border-right: 1px solid #E5E7EB; }
-        .stat-item:last-child { border: none; }
-
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--navy);
-            line-height: 1;
-        }
-        .stat-number span { color: var(--gold); }
-
-        .stat-label {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-top: 0.3rem;
-        }
-
-        /* ── HOW IT WORKS ── */
-        .section {
-            padding: 5rem 2rem;
-        }
-
-        .section-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-tag {
-            display: inline-block;
-            background: rgba(212,160,23,0.1);
-            color: var(--gold);
-            border-radius: 50px;
-            padding: 0.3rem 1rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 0.75rem;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            color: var(--navy);
-            margin-bottom: 0.5rem;
-        }
-
-        .section-desc {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 3rem;
-            max-width: 560px;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .step-card {
-            background: var(--white);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 1px solid #E5E7EB;
-            position: relative;
-            transition: all 0.25s;
-            box-shadow: 0 2px 12px rgba(13,27,62,0.06);
-        }
-        .step-card:hover {
-            border-color: var(--gold);
-            box-shadow: 0 8px 32px rgba(212,160,23,0.12);
-            transform: translateY(-4px);
-        }
-
-        .step-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            color: rgba(212,160,23,0.15);
-            font-weight: 700;
-            position: absolute;
-            top: 1rem; right: 1.5rem;
-            line-height: 1;
-        }
-
-        .step-icon {
-            width: 48px; height: 48px;
-            background: linear-gradient(135deg, var(--gold), var(--gold-light));
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .step-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.15rem;
-            color: var(--navy);
-            margin-bottom: 0.6rem;
-        }
-
-        .step-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        /* ── CTA SECTION ── */
-        .cta-section {
-            background: linear-gradient(135deg, var(--navy), var(--navy-mid));
-            padding: 5rem 2rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%,-50%);
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(212,160,23,0.1) 0%, transparent 70%);
-            border-radius: 50%;
-        }
-
-        .cta-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            color: var(--white);
-            margin-bottom: 1rem;
-            position: relative;
-        }
-
-        .cta-title em { color: var(--gold); font-style: italic; }
-
-        .cta-desc {
-            color: rgba(255,255,255,0.65);
-            font-size: 1rem;
-            margin-bottom: 2.5rem;
-            position: relative;
-        }
-
-        .cta-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            position: relative;
-        }
-
-        /* ── FOOTER ── */
-        .ih-footer {
-            background: #080f22;
-            color: rgba(255,255,255,0.5);
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.82rem;
-        }
-        .ih-footer span { color: var(--gold); }
-
-        @media (max-width: 768px) {
-            .hero-content { grid-template-columns: 1fr; }
-            .hero-visual { display: none; }
-            .steps-grid { grid-template-columns: 1fr; }
-            .stats-inner { grid-template-columns: 1fr; }
-            .stat-item { border: none; border-bottom: 1px solid #E5E7EB; padding-bottom: 1.5rem; }
+        @media(max-width:768px){
+            .hero-grid,.fb-header{grid-template-columns:1fr;}
+            .hero-visual,.cards-stack{display:none;}
+            .steps,.reviews-grid,.stats-inner{grid-template-columns:1fr;}
         }
     </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav class="ih-navbar">
-    <a href="/" class="ih-brand">Intern<span>Hub</span></a>
+<nav>
+    <a href="/" class="brand">Intern<span>Hub</span></a>
     <div class="nav-links">
-        <a href="{% url 'login_stagiaire' %}" class="btn-nav-outline">
-            <i class="bi bi-person"></i> Je suis stagiaire
+        <a href="{% url 'login_stagiaire' %}" class="btn-nav btn-outline">
+            <i data-lucide="graduation-cap"></i> Je suis stagiaire
         </a>
-        <a href="{% url 'login_societe' %}" class="btn-nav-gold">
-            <i class="bi bi-building"></i> Je suis une entreprise
+        <a href="{% url 'login_societe' %}" class="btn-nav btn-gold-nav">
+            <i data-lucide="building-2"></i> Je suis une entreprise
         </a>
     </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="hero-geo hero-geo-1"></div>
-    <div class="hero-geo hero-geo-2"></div>
-
-    <div class="hero-content">
-        <div class="hero-text">
-            <div class="hero-tag">
-                <i class="bi bi-stars"></i>
-                La plateforme #1 de stages en Tunisie
-            </div>
-            <h1 class="hero-title">
-                Trouvez votre stage <em>idéal</em>, construisez votre avenir
-            </h1>
-            <p class="hero-desc">
-                InternHub connecte les étudiants ambitieux avec les entreprises innovantes. Postulez en quelques clics, découvrez des opportunités PFE & été, et lancez votre carrière.
-            </p>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+    <div class="hero-grid">
+        <div>
+            <div class="hero-tag"><i data-lucide="zap"></i> Plateforme #1 de stages en Tunisie</div>
+            <h1 class="hero-h1">Trouvez votre stage <em>idéal</em> et construisez votre avenir</h1>
+            <p class="hero-desc">InternHub connecte les étudiants ambitieux avec les entreprises innovantes. Postulez en quelques clics, découvrez des opportunités PFE & été.</p>
             <div class="hero-actions">
-                <a href="{% url 'signup_stagiaire' %}" class="btn-hero-primary">
-                    <i class="bi bi-rocket-takeoff"></i>
-                    Je cherche un stage
+                <a href="{% url 'signup_stagiaire' %}" class="btn-hero btn-hero-primary">
+                    <i data-lucide="rocket"></i> Je cherche un stage
                 </a>
-                <a href="{% url 'signup_societe' %}" class="btn-hero-secondary">
-                    <i class="bi bi-building-add"></i>
-                    Publier une offre
+                <a href="{% url 'signup_societe' %}" class="btn-hero btn-hero-ghost">
+                    <i data-lucide="building-2"></i> Publier une offre
                 </a>
             </div>
         </div>
-
         <div class="hero-visual">
-            <div class="hero-card-stack">
-                <div class="floating-card fc-1">
-                    <div class="fc-label"><i class="bi bi-briefcase-fill"></i> Offre · PFE</div>
-                    <div class="fc-title">Développeur Full Stack React</div>
-                    <div class="fc-meta">
-                        <span class="fc-tag"><i class="bi bi-geo-alt-fill"></i> Tunis</span>
-                        <span class="fc-tag">💰 Rémunéré</span>
-                        <span class="fc-tag">⭐ Pré-embauche</span>
-                    </div>
-                    <div class="fc-avatar-row">
-                        <div class="fc-avatar" style="background:var(--gold)">A</div>
-                        <div class="fc-avatar" style="background:#6EE7B7">S</div>
-                        <div class="fc-avatar" style="background:#93C5FD">M</div>
-                        <span style="font-size:0.78rem;color:rgba(255,255,255,0.5);display:flex;align-items:center;margin-left:0.3rem;">+12 postulants</span>
+            <div class="cards-stack">
+                <div class="mock-card mc-1">
+                    <div class="mc-type"><i data-lucide="briefcase"></i> Offre · PFE</div>
+                    <div class="mc-title">Développeur Full Stack React</div>
+                    <div class="mc-tags">
+                        <span class="mc-tag"><i data-lucide="map-pin" style="width:10px;height:10px;display:inline-block;vertical-align:middle;margin-right:2px;"></i> Tunis</span>
+                        <span class="mc-tag">💰 Rémunéré</span>
+                        <span class="mc-tag">⭐ Pré-embauche</span>
                     </div>
                 </div>
-
-                <div class="floating-card fc-2">
-                    <div class="fc-label"><i class="bi bi-check-circle-fill" style="color:#6EE7B7"></i> Candidature envoyée</div>
-                    <div class="fc-title">Stage Data Science · ETE</div>
-                    <div class="fc-meta">
-                        <span class="fc-tag"><i class="bi bi-geo-alt-fill"></i> Sfax</span>
-                    </div>
+                <div class="mock-card mc-2">
+                    <div class="mc-type" style="color:#86EFAC;"><i data-lucide="check-circle-2"></i> Candidature</div>
+                    <div class="mc-title" style="font-size:0.9rem;">Stage Data Science · Été</div>
+                    <div class="mc-status"><i data-lucide="check-circle-2"></i> Acceptée !</div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
+<!-- STATS -->
+<div class="stats-strip">
     <div class="stats-inner">
-        <div class="stat-item">
-            <div class="stat-number">500<span>+</span></div>
-            <div class="stat-label">Stagiaires inscrits</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">120<span>+</span></div>
-            <div class="stat-label">Entreprises partenaires</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">85<span>%</span></div>
-            <div class="stat-label">Taux de satisfaction</div>
-        </div>
+        <div class="stat-sep"><div class="stat-n">500<span>+</span></div><div class="stat-l">Stagiaires inscrits</div></div>
+        <div class="stat-sep"><div class="stat-n">120<span>+</span></div><div class="stat-l">Entreprises partenaires</div></div>
+        <div class="stat-sep"><div class="stat-n">85<span>%</span></div><div class="stat-l">Taux de satisfaction</div></div>
     </div>
 </div>
 
 <!-- HOW IT WORKS -->
-<section class="section" style="background:var(--bg)">
+<section class="section" style="background:var(--bg);">
     <div class="section-inner">
-        <div class="section-tag">Comment ça marche</div>
-        <h2 class="section-title">Simple, rapide, efficace</h2>
-        <p class="section-desc">Trois étapes pour trouver le stage qui correspond à vos ambitions</p>
-
-        <div class="steps-grid">
-            <div class="step-card">
-                <div class="step-number">01</div>
-                <div class="step-icon">👤</div>
-                <h3 class="step-title">Créez votre profil</h3>
-                <p class="step-desc">Renseignez vos informations, uploadez votre CV et ajoutez vos liens LinkedIn et GitHub pour vous démarquer.</p>
+        <div class="sec-pill">Comment ça marche</div>
+        <h2 class="sec-title">Simple, rapide, efficace</h2>
+        <p class="sec-desc">Trois étapes pour trouver le stage qui correspond à vos ambitions</p>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <div class="step-icon"><i data-lucide="user-plus"></i></div>
+                <h3 class="step-t">Créez votre profil</h3>
+                <p class="step-d">Renseignez vos infos, uploadez votre CV et ajoutez vos liens LinkedIn et GitHub.</p>
             </div>
-            <div class="step-card">
-                <div class="step-number">02</div>
-                <div class="step-icon">🔍</div>
-                <h3 class="step-title">Explorez les offres</h3>
-                <p class="step-desc">Parcourez les stages PFE et été proposés par nos entreprises partenaires. Filtrez par type, localisation ou rémunération.</p>
+            <div class="step">
+                <div class="step-num">02</div>
+                <div class="step-icon"><i data-lucide="search"></i></div>
+                <h3 class="step-t">Explorez les offres</h3>
+                <p class="step-d">Filtrez les stages PFE et été par type, localisation ou rémunération.</p>
             </div>
-            <div class="step-card">
-                <div class="step-number">03</div>
-                <div class="step-icon">🚀</div>
-                <h3 class="step-title">Postulez en un clic</h3>
-                <p class="step-desc">Envoyez votre candidature instantanément. Suivez vos postulations et gérez-les depuis votre espace personnel.</p>
+            <div class="step">
+                <div class="step-num">03</div>
+                <div class="step-icon"><i data-lucide="send"></i></div>
+                <h3 class="step-t">Postulez en un clic</h3>
+                <p class="step-d">Envoyez votre candidature et recevez une réponse directement sur votre profil.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CTA SECTION -->
-<section class="cta-section">
-    <h2 class="cta-title">Prêt à construire <em>l'avenir</em> ?</h2>
-    <p class="cta-desc">Rejoignez des centaines d'étudiants qui ont trouvé leur stage grâce à InternHub</p>
-    <div class="cta-actions">
-        <a href="{% url 'signup_stagiaire' %}" class="btn-hero-primary">
-            <i class="bi bi-person-plus"></i> Créer mon compte stagiaire
-        </a>
-        <a href="{% url 'signup_societe' %}" class="btn-hero-secondary">
-            <i class="bi bi-building-add"></i> Inscrire mon entreprise
-        </a>
+<!-- FEEDBACK SECTION -->
+<section class="feedback-section">
+    <div class="fb-inner">
+        <div class="fb-header">
+            <div>
+                <div class="fb-sec-pill">Avis & Témoignages</div>
+                <h2 class="fb-title">Ce que disent nos <em>utilisateurs</em></h2>
+                <p class="fb-desc">Des centaines d'étudiants et d'entreprises font confiance à InternHub chaque année pour connecter les talents aux opportunités.</p>
+            </div>
+            <div>
+                {% if user.is_authenticated and feedback_form %}
+                <div class="fb-form-card">
+                    <div class="fb-form-title"><i data-lucide="message-square-plus"></i> Partagez votre avis</div>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="feedback_submit" value="1">
+                        <div style="margin-bottom:0.9rem;">
+                            <label class="fb-label">Votre prénom</label>
+                            <input type="text" name="nom_affiche" class="fb-input" placeholder="Ex: Sarah B." value="{{ user.username }}">
+                        </div>
+                        <div style="margin-bottom:0.9rem;">
+                            <label class="fb-label">Note</label>
+                            <div class="star-input" id="starInput">
+                                {% for i in "12345" %}
+                                <button type="button" class="star-btn" data-val="{{ forloop.counter }}" onclick="setStars({{ forloop.counter }})">★</button>
+                                {% endfor %}
+                            </div>
+                            <input type="hidden" name="note" id="noteHidden" value="5">
+                        </div>
+                        <div style="margin-bottom:0.9rem;">
+                            <label class="fb-label">Votre avis</label>
+                            <textarea name="message" class="fb-input" placeholder="Partagez votre expérience avec InternHub..." rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit-fb">
+                            <i data-lucide="send"></i> Publier mon avis
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="login-prompt">
+                    <div style="font-size:2rem;margin-bottom:0.75rem;">💬</div>
+                    <p>Connectez-vous pour laisser votre avis</p>
+                    <a href="{% url 'login_stagiaire' %}">Se connecter →</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Reviews display -->
+        {% if feedbacks %}
+        <div class="reviews-grid">
+            {% for fb in feedbacks %}
+            <div class="review-card">
+                <div class="stars">{% for i in "12345" %}{% if forloop.counter <= fb.note %}★{% else %}☆{% endif %}{% endfor %}</div>
+                <p class="review-msg">"{{ fb.message }}"</p>
+                <div class="reviewer">
+                    <div class="rev-avatar">{{ fb.nom_affiche|first|upper }}</div>
+                    <div>
+                        <div class="rev-name">{{ fb.nom_affiche }}</div>
+                        <div class="rev-badge">{% if fb.role == 'stagiaire' %}<i data-lucide="graduation-cap" style="width:10px;height:10px;"></i> Stagiaire{% else %}<i data-lucide="building-2" style="width:10px;height:10px;"></i> Entreprise{% endif %}</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Placeholder reviews si pas encore de vrais feedbacks -->
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-msg">"InternHub m'a permis de trouver mon stage PFE en moins d'une semaine. L'interface est très intuitive !"</p>
+                <div class="reviewer"><div class="rev-avatar">S</div><div><div class="rev-name">Sarah B.</div><div class="rev-badge"><i data-lucide="graduation-cap" style="width:10px;height:10px;"></i> Stagiaire</div></div></div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-msg">"Nous avons trouvé 3 excellents stagiaires en une semaine. La plateforme est vraiment efficace pour les entreprises."</p>
+                <div class="reviewer"><div class="rev-avatar">T</div><div><div class="rev-name">TechCorp Tunis</div><div class="rev-badge"><i data-lucide="building-2" style="width:10px;height:10px;"></i> Entreprise</div></div></div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-msg">"Très bonne expérience globalement. J'ai pu postuler facilement et suivre mes candidatures en temps réel."</p>
+                <div class="reviewer"><div class="rev-avatar">M</div><div><div class="rev-name">Mohamed K.</div><div class="rev-badge"><i data-lucide="graduation-cap" style="width:10px;height:10px;"></i> Stagiaire</div></div></div>
+            </div>
+        </div>
+        {% endif %}
     </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="ih-footer">
-    © 2026 Intern<span>Hub</span> — Ensemble, construisons l'avenir.
-</footer>
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2 class="cta-title">Prêt à construire <em>l'avenir</em> ?</h2>
+        <p class="cta-desc">Rejoignez des centaines d'étudiants qui ont trouvé leur stage grâce à InternHub</p>
+        <div class="cta-btns">
+            <a href="{% url 'signup_stagiaire' %}" class="btn-hero btn-hero-primary" style="background:var(--navy);color:white;box-shadow:0 4px 20px rgba(13,27,62,0.2);">
+                <i data-lucide="user-plus"></i> Créer mon compte stagiaire
+            </a>
+            <a href="{% url 'signup_societe' %}" class="btn-hero btn-hero-ghost" style="border-color:var(--border);color:var(--text-2);">
+                <i data-lucide="building-2"></i> Inscrire mon entreprise
+            </a>
+        </div>
+    </div>
+</section>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<footer>© 2026 Intern<span>Hub</span> — Ensemble, construisons l'avenir.</footer>
+
+<script>
+lucide.createIcons();
+// Stars rating
+function setStars(n) {
+    document.getElementById('noteHidden').value = n;
+    document.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('on', i < n));
+}
+setStars(5);
+</script>
 </body>
 </html>

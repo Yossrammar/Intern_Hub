@@ -6,14 +6,32 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db.models import Q
 
-from .models import Stagiaire, Stage, Candidature, Notification
-from .forms import StageForm, StagiaireForm, SocieteForm
+from .models import Stagiaire, Societe, Stage, Candidature, Notification, Feedback
+from .forms import StageForm, StagiaireForm, SocieteForm, FeedbackForm
 
 
+# ─── HOME ────────────────────────────────────────────────────────────────────
 def home(request):
-    return render(request, 'home.html')
+    feedbacks = Feedback.objects.filter(approuve=True)[:6]
+    form = None
+    if request.user.is_authenticated:
+        if request.method == 'POST' and 'feedback_submit' in request.POST:
+            form = FeedbackForm(request.POST)
+            if form.is_valid():
+                fb = form.save(commit=False)
+                fb.user = request.user
+                fb.role = 'societe' if request.user.is_staff else 'stagiaire'
+                if not fb.nom_affiche:
+                    fb.nom_affiche = request.user.username
+                fb.save()
+                messages.success(request, "Merci pour votre avis !")
+                return redirect('home')
+        else:
+            form = FeedbackForm()
+    return render(request, 'home.html', {'feedbacks': feedbacks, 'feedback_form': form})
 
 
+# ─── AUTH ─────────────────────────────────────────────────────────────────────
 def login_stagiaire(request):
     if request.method == "POST":
         user = authenticate(request, username=request.POST.get("username"), password=request.POST.get("password"))
@@ -54,7 +72,7 @@ def signup_societe(request):
     if request.method == "POST":
         user = User.objects.create_user(username=request.POST.get('username'), password=request.POST.get('password'))
         user.is_staff = True; user.save()
-        form = SocieteForm(request.POST)
+        form = SocieteForm(request.POST, request.FILES)
         if form.is_valid():
             s = form.save(commit=False); s.user = user; s.save()
         login(request, user)
@@ -63,7 +81,6 @@ def signup_societe(request):
 
 
 # ─── STAGIAIRE ────────────────────────────────────────────────────────────────
-
 @login_required
 def profil_stagiaire(request):
     if request.user.is_staff:
@@ -88,7 +105,7 @@ def liste_stages(request):
     stages = Stage.objects.all()
     q = request.GET.get('q', '').strip()
     if q:
-        stages = stages.filter(Q(titre__icontains=q)|Q(description__icontains=q)|Q(localisation__icontains=q))
+        stages = stages.filter(Q(titre__icontains=q) | Q(description__icontains=q) | Q(localisation__icontains=q))
     if request.GET.get('type') in ['PFE', 'ETE']:
         stages = stages.filter(type_stage=request.GET['type'])
     if request.GET.get('paye') == '1':
@@ -124,18 +141,32 @@ def annuler_postulation(request, id):
 
 
 # ─── SOCIÉTÉ ──────────────────────────────────────────────────────────────────
-
 @login_required
 def dashboard(request):
     if not request.user.is_staff:
         return redirect('liste_stages')
     stages = Stage.objects.filter(societe=request.user)
     candidatures = Candidature.objects.filter(stage__societe=request.user)
+    societe = Societe.objects.filter(user=request.user).first()
     return render(request, 'stages/dashboard.html', {
         'stages': stages,
         'stages_count': stages.count(),
         'candidatures_count': candidatures.count(),
+        'societe': societe,
     })
+
+
+@login_required
+def profil_societe(request):
+    if not request.user.is_staff:
+        return redirect('liste_stages')
+    societe = get_object_or_404(Societe, user=request.user)
+    form = SocieteForm(request.POST or None, request.FILES or None, instance=societe)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, "Profil entreprise mis à jour ✅")
+        return redirect('profil_societe')
+    return render(request, 'societe/profil.html', {'societe': societe, 'form': form})
 
 
 @login_required
@@ -157,17 +188,15 @@ def changer_statut_candidature(request, id):
     if statut in ['acceptee', 'refusee']:
         candidature.statut = statut
         candidature.save()
-        if statut == 'acceptee':
-            msg = f"🎉 Félicitations ! Votre candidature pour « {candidature.stage.titre} » a été acceptée !"
-        else:
-            msg = f"Votre candidature pour « {candidature.stage.titre} » n'a pas été retenue."
+        msg = (f"🎉 Félicitations ! Votre candidature pour « {candidature.stage.titre} » a été acceptée !"
+               if statut == 'acceptee'
+               else f"Votre candidature pour « {candidature.stage.titre} » n'a pas été retenue.")
         Notification.objects.create(user=candidature.stagiaire, message=msg)
-        messages.success(request, f"Candidature {'acceptée' if statut == 'acceptee' else 'refusée'}.")
+        messages.success(request, f"Candidature {'acceptée' if statut=='acceptee' else 'refusée'}.")
     return redirect('candidatures')
 
 
 # ─── CRUD STAGE ───────────────────────────────────────────────────────────────
-
 @login_required
 def ajouter_stage(request):
     if not request.user.is_staff:

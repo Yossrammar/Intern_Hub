@@ -1,48 +1,33 @@
 from django import forms
-from .models import Stage, Stagiaire, Societe
+from .models import Stage, Stagiaire, Societe, Feedback
 
 
-# ===========================
-# 📄 STAGE FORM
-# ===========================
 class StageForm(forms.ModelForm):
     class Meta:
         model = Stage
-        fields = [
-            'titre',
-            'description',
-            'type_stage',
-            'localisation',
-            'est_paye',
-            'pre_embauche'
-        ]
+        fields = ['titre', 'description', 'type_stage', 'localisation', 'est_paye', 'pre_embauche']
 
 
-# ===========================
-# 👤 STAGIAIRE FORM
-# ===========================
 class StagiaireForm(forms.ModelForm):
     class Meta:
         model = Stagiaire
-        fields = [
-            'linkedin',
-            'github',
-            'date_naissance',
-            'telephone',
-            'cv'
-        ]
+        fields = ['linkedin', 'github', 'date_naissance', 'telephone', 'cv']
+        widgets = {
+            'date_naissance': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+        }
 
 
-# ===========================
-# 🏢 SOCIETE FORM
-# ===========================
 class SocieteForm(forms.ModelForm):
     class Meta:
         model = Societe
-        fields = [
-            'nom',
-            'description',
-            'secteur',
-            'site_web',
-            'telephone'
-        ]
+        fields = ['nom', 'description', 'secteur', 'site_web', 'telephone', 'logo']
+
+
+class FeedbackForm(forms.ModelForm):
+    class Meta:
+        model = Feedback
+        fields = ['nom_affiche', 'note', 'message']
+        widgets = {
+            'message': forms.Textarea(attrs={'rows': 4, 'placeholder': 'Partagez votre expérience avec InternHub...'}),
+            'nom_affiche': forms.TextInput(attrs={'placeholder': 'Votre prénom ou pseudonyme'}),
+        }

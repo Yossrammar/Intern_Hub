@@ -5,64 +5,82 @@
 <style>
     .profil-grid { display:grid;grid-template-columns:300px 1fr;gap:1.5rem;align-items:start; }
 
+    /* SIDEBAR */
     .profil-id-card { background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:16px;padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;margin-bottom:1.25rem; }
     .profil-id-card::before { content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(212,160,23,0.15) 0%,transparent 70%);border-radius:50%; }
     .profil-avatar { width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);font-weight:700;margin:0 auto 1rem;box-shadow:0 0 0 4px rgba(212,160,23,0.25); }
     .profil-name { font-family:'Playfair Display',serif;font-size:1.3rem;color:white;margin-bottom:0.25rem; }
-    .profil-role { display:inline-flex;align-items:center;gap:0.3rem;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.3);border-radius:50px;padding:0.25rem 0.85rem;font-size:0.78rem;color:var(--gold);font-weight:600; }
+    .profil-role { display:inline-flex;align-items:center;gap:0.4rem;background:rgba(212,160,23,0.15);border:1px solid rgba(212,160,23,0.3);border-radius:50px;padding:0.25rem 0.85rem;font-size:0.78rem;color:var(--gold);font-weight:600; }
+    .profil-role svg { width:13px;height:13px; }
 
-    .info-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(13,27,62,0.06);padding:1.25rem 1.5rem;margin-bottom:1.25rem; }
-    .info-card h3 { font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:0.4rem; }
-    .info-card h3 i { color:var(--gold); }
+    .info-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-sm);padding:1.25rem 1.5rem;margin-bottom:1.25rem; }
+    .info-card-title { font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--navy);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem; }
+    .info-card-title svg { width:15px;height:15px;color:var(--gold); }
+
     .info-row { display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:0.85rem;font-size:0.875rem; }
     .info-row:last-child { margin-bottom:0; }
-    .info-icon { color:var(--text-muted);font-size:0.9rem;margin-top:1px;flex-shrink:0; }
-    .info-label { color:var(--text-muted);font-size:0.78rem; }
+    .info-row svg { width:15px;height:15px;color:var(--text-3);margin-top:2px;flex-shrink:0; }
+    .info-label { color:var(--text-3);font-size:0.75rem; }
     .info-value { color:var(--text);font-weight:500; }
 
-    .social-link { display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.85rem;border-radius:9px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:all 0.2s;margin-bottom:0.5rem; }
+    .social-link { display:flex;align-items:center;gap:0.6rem;padding:0.55rem 0.85rem;border-radius:9px;text-decoration:none;font-size:0.875rem;font-weight:500;transition:all 0.18s;margin-bottom:0.5rem; }
+    .social-link svg { width:15px;height:15px; }
     .social-linkedin { background:#EEF2FF;color:#3730A3; }
     .social-linkedin:hover { background:#3730A3;color:white; }
     .social-github { background:#F3F4F6;color:#1F2937; }
     .social-github:hover { background:#1F2937;color:white; }
 
-    .cv-block { background:rgba(212,160,23,0.05);border:1px dashed rgba(212,160,23,0.4);border-radius:12px;padding:1.25rem;text-align:center; }
+    .cv-block { background:rgba(212,160,23,0.05);border:1.5px dashed rgba(212,160,23,0.35);border-radius:12px;padding:1.25rem;text-align:center; }
+    .cv-block svg { width:36px;height:36px;color:var(--gold);display:block;margin:0 auto 0.5rem; }
     .btn-cv { display:inline-flex;align-items:center;gap:0.4rem;background:var(--gold);color:var(--navy);font-weight:700;border:none;border-radius:9px;padding:0.6rem 1.25rem;font-size:0.875rem;text-decoration:none;transition:all 0.2s;margin-top:0.5rem; }
+    .btn-cv svg { width:14px;height:14px; }
     .btn-cv:hover { background:var(--gold-light);color:var(--navy);transform:translateY(-1px); }
 
-    /* RIGHT */
+    /* MAIN */
     .profil-main { display:flex;flex-direction:column;gap:1.25rem; }
 
-    /* Notifications panel */
-    .notif-panel { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(13,27,62,0.06);overflow:hidden; }
+    /* Notifications */
+    .notif-panel { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden; }
     .notif-header { padding:1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem; }
     .notif-header h2 { font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy); }
+    .notif-header svg { width:16px;height:16px;color:var(--gold); }
+    .notif-count { background:#EF4444;color:white;border-radius:50px;padding:0.1rem 0.5rem;font-size:0.72rem;font-weight:700;margin-left:auto; }
+
     .notif-item { padding:0.9rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:0.75rem; }
     .notif-item:last-child { border-bottom:none; }
-    .notif-icon { width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0; }
-    .notif-accepted .notif-icon { background:#D1FAE5;color:#059669; }
+    .notif-icon { width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+    .notif-icon svg { width:15px;height:15px; }
+    .notif-accepted .notif-icon { background:#DCFCE7;color:#16A34A; }
     .notif-refused .notif-icon  { background:#FEE2E2;color:#DC2626; }
     .notif-default .notif-icon  { background:rgba(212,160,23,0.12);color:var(--gold); }
-    .notif-msg { font-size:0.875rem;color:var(--text);flex:1; }
-    .notif-empty { text-align:center;padding:2rem;color:var(--text-muted);font-size:0.875rem; }
+    .notif-msg { font-size:0.875rem;color:var(--text);flex:1;line-height:1.5; }
+    .notif-date { font-size:0.72rem;color:var(--text-3);margin-top:0.2rem; }
+
+    /* Candidatures mini */
+    .cand-mini-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden; }
+    .cand-mini-header { padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem; }
+    .cand-mini-header svg { width:15px;height:15px;color:var(--gold); }
+    .cand-mini-header h2 { font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy); }
+
+    .status-badge { display:inline-flex;align-items:center;gap:0.3rem;border-radius:50px;padding:0.2rem 0.7rem;font-size:0.73rem;font-weight:600; }
+    .status-badge svg { width:11px;height:11px; }
+    .status-en_attente { background:#FEF9C3;color:#854D0E; }
+    .status-acceptee   { background:#DCFCE7;color:#15803D; }
+    .status-refusee    { background:#FEE2E2;color:#DC2626; }
+
+    .empty-cand { text-align:center;padding:2rem;color:var(--text-3);font-size:0.875rem; }
+    .empty-cand svg { width:2rem;height:2rem;display:block;margin:0 auto 0.5rem;color:var(--text-3); }
 
     /* Edit card */
-    .edit-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(13,27,62,0.06);overflow:hidden; }
+    .edit-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden; }
     .edit-card-header { background:#F8FAFC;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem; }
+    .edit-card-header svg { width:15px;height:15px;color:var(--gold); }
     .edit-card-header h2 { font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy); }
     .edit-card-body { padding:1.5rem; }
 
-    .btn-save { background:var(--gold);color:var(--navy);border:none;border-radius:9px;padding:0.7rem 2rem;font-size:0.9rem;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.25s;box-shadow:0 4px 14px rgba(212,160,23,0.25);display:inline-flex;align-items:center;gap:0.4rem; }
+    .btn-save { background:var(--gold);color:var(--navy);border:none;border-radius:9px;padding:0.7rem 2rem;font-size:0.9rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 14px rgba(212,160,23,0.22);display:inline-flex;align-items:center;gap:0.4rem; }
+    .btn-save svg { width:15px;height:15px; }
     .btn-save:hover { background:var(--gold-light);transform:translateY(-1px); }
-
-    /* Candidatures inline */
-    .cand-mini-card { background:white;border-radius:14px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(13,27,62,0.06);overflow:hidden; }
-    .cand-mini-header { padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.5rem; }
-    .cand-mini-header h2 { font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy); }
-    .status-badge { display:inline-flex;align-items:center;gap:0.3rem;border-radius:50px;padding:0.2rem 0.7rem;font-size:0.75rem;font-weight:600; }
-    .status-en_attente { background:#FEF9C3;color:#854D0E; }
-    .status-acceptee { background:#D1FAE5;color:#065F46; }
-    .status-refusee { background:#FEE2E2;color:#991B1B; }
 
     @media(max-width:768px){ .profil-grid{grid-template-columns:1fr;} }
 </style>
@@ -71,88 +89,117 @@
 {% block content %}
 
 <div style="margin-bottom:1.75rem;">
-    <h1 class="ih-page-title">Mon Profil</h1>
-    <p class="ih-page-subtitle">Gérez vos informations et suivez vos candidatures</p>
+    <h1 class="pg-title">Mon Profil</h1>
+    <p class="pg-sub">Gérez vos informations et suivez vos candidatures</p>
 </div>
 
 <div class="profil-grid">
 
-    <!-- SIDEBAR -->
+    <!-- ── SIDEBAR ── -->
     <div>
+        <!-- Identity card -->
         <div class="profil-id-card">
             <div class="profil-avatar">{{ user.username|first|upper }}</div>
             <div class="profil-name">{{ user.username }}</div>
-            <div style="margin-top:0.5rem;"><span class="profil-role"><i class="bi bi-mortarboard-fill"></i> Stagiaire</span></div>
-        </div>
-
-        <div class="info-card">
-            <h3><i class="bi bi-person-lines-fill"></i> Informations</h3>
-            <div class="info-row">
-                <i class="bi bi-calendar3 info-icon"></i>
-                <div><div class="info-label">Date de naissance</div><div class="info-value">{{ stagiaire.date_naissance }}</div></div>
-            </div>
-            <div class="info-row">
-                <i class="bi bi-telephone info-icon"></i>
-                <div><div class="info-label">Téléphone</div><div class="info-value">{{ stagiaire.telephone }}</div></div>
+            <div style="margin-top:0.5rem;">
+                <span class="profil-role">
+                    <i data-lucide="graduation-cap"></i> Stagiaire
+                </span>
             </div>
         </div>
 
+        <!-- Infos -->
         <div class="info-card">
-            <h3><i class="bi bi-link-45deg"></i> Liens professionnels</h3>
+            <div class="info-card-title">
+                <i data-lucide="user"></i> Informations
+            </div>
+            <div class="info-row">
+                <i data-lucide="calendar"></i>
+                <div>
+                    <div class="info-label">Date de naissance</div>
+                    <div class="info-value">{{ stagiaire.date_naissance }}</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <i data-lucide="phone"></i>
+                <div>
+                    <div class="info-label">Téléphone</div>
+                    <div class="info-value">{{ stagiaire.telephone }}</div>
+                </div>
+            </div>
+            {% if user.email %}
+            <div class="info-row">
+                <i data-lucide="mail"></i>
+                <div>
+                    <div class="info-label">Email</div>
+                    <div class="info-value">{{ user.email }}</div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Social links -->
+        <div class="info-card">
+            <div class="info-card-title">
+                <i data-lucide="link-2"></i> Liens professionnels
+            </div>
             {% if stagiaire.linkedin %}
             <a href="{{ stagiaire.linkedin }}" target="_blank" class="social-link social-linkedin">
-                <i class="bi bi-linkedin"></i> LinkedIn
+                <i data-lucide="linkedin"></i> LinkedIn
             </a>
             {% endif %}
             {% if stagiaire.github %}
             <a href="{{ stagiaire.github }}" target="_blank" class="social-link social-github">
-                <i class="bi bi-github"></i> GitHub
+                <i data-lucide="github"></i> GitHub
             </a>
             {% else %}
-            <p style="color:var(--text-muted);font-size:0.85rem;">Aucun GitHub renseigné.</p>
+            <p style="color:var(--text-3);font-size:0.85rem;">Aucun GitHub renseigné.</p>
             {% endif %}
         </div>
 
+        <!-- CV -->
         <div class="info-card">
-            <h3><i class="bi bi-file-earmark-person"></i> Mon CV</h3>
+            <div class="info-card-title">
+                <i data-lucide="file-text"></i> Mon CV
+            </div>
             {% if stagiaire.cv %}
             <div class="cv-block">
-                <i class="bi bi-file-earmark-pdf" style="font-size:2.5rem;color:var(--gold);display:block;margin-bottom:0.5rem;"></i>
-                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0;">CV disponible</p>
+                <i data-lucide="file-text"></i>
+                <p style="font-size:0.85rem;color:var(--text-3);margin-bottom:0.25rem;">CV disponible</p>
                 <a href="{{ stagiaire.cv.url }}" target="_blank" class="btn-cv">
-                    <i class="bi bi-eye"></i> Voir mon CV
+                    <i data-lucide="eye"></i> Voir mon CV
                 </a>
             </div>
             {% else %}
             <div class="cv-block">
-                <i class="bi bi-cloud-upload" style="font-size:2.5rem;color:var(--text-muted);display:block;margin-bottom:0.5rem;"></i>
-                <p style="font-size:0.85rem;color:var(--text-muted);">Ajoutez votre CV ci-dessous.</p>
+                <i data-lucide="upload-cloud"></i>
+                <p style="font-size:0.85rem;color:var(--text-3);">Ajoutez votre CV via le formulaire.</p>
             </div>
             {% endif %}
         </div>
     </div>
 
-    <!-- MAIN -->
+    <!-- ── MAIN ── -->
     <div class="profil-main">
 
         <!-- Notifications -->
         {% if notifications %}
         <div class="notif-panel">
             <div class="notif-header">
-                <i class="bi bi-bell-fill" style="color:var(--gold)"></i>
+                <i data-lucide="bell"></i>
                 <h2>Nouvelles notifications</h2>
-                <span style="background:#EF4444;color:white;border-radius:50px;padding:0.1rem 0.5rem;font-size:0.75rem;font-weight:700;margin-left:auto;">{{ notifications|length }}</span>
+                <span class="notif-count">{{ notifications|length }}</span>
             </div>
             {% for notif in notifications %}
             <div class="notif-item {% if 'Félicitations' in notif.message %}notif-accepted{% elif 'refusée' in notif.message or 'retenue' in notif.message %}notif-refused{% else %}notif-default{% endif %}">
                 <div class="notif-icon">
-                    {% if 'Félicitations' in notif.message %}<i class="bi bi-check-circle-fill"></i>
-                    {% elif 'refusée' in notif.message or 'retenue' in notif.message %}<i class="bi bi-x-circle-fill"></i>
-                    {% else %}<i class="bi bi-bell-fill"></i>{% endif %}
+                    {% if 'Félicitations' in notif.message %}<i data-lucide="check-circle-2"></i>
+                    {% elif 'refusée' in notif.message or 'retenue' in notif.message %}<i data-lucide="x-circle"></i>
+                    {% else %}<i data-lucide="bell"></i>{% endif %}
                 </div>
                 <div>
                     <div class="notif-msg">{{ notif.message }}</div>
-                    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:0.2rem;">{{ notif.date|date:"d/m/Y" }} à {{ notif.date|time:"H:i" }}</div>
+                    <div class="notif-date">{{ notif.date|date:"d/m/Y" }} à {{ notif.date|time:"H:i" }}</div>
                 </div>
             </div>
             {% endfor %}
@@ -162,42 +209,42 @@
         <!-- Mes candidatures -->
         <div class="cand-mini-card">
             <div class="cand-mini-header">
-                <i class="bi bi-send-fill" style="color:var(--gold)"></i>
+                <i data-lucide="send"></i>
                 <h2>Mes candidatures</h2>
             </div>
             {% with cands=user.candidatures_stagiaire.all %}
             {% if cands %}
             <div style="overflow-x:auto;">
-                <table style="width:100%;border-collapse:collapse;">
+                <table class="ih-table">
                     <thead>
                         <tr>
-                            <th style="background:#F8FAFC;color:var(--text-muted);font-size:0.73rem;font-weight:600;text-transform:uppercase;padding:0.75rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);">Stage</th>
-                            <th style="background:#F8FAFC;color:var(--text-muted);font-size:0.73rem;font-weight:600;text-transform:uppercase;padding:0.75rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);">Statut</th>
-                            <th style="background:#F8FAFC;color:var(--text-muted);font-size:0.73rem;font-weight:600;text-transform:uppercase;padding:0.75rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);">Date</th>
-                            <th style="background:#F8FAFC;color:var(--text-muted);font-size:0.73rem;font-weight:600;text-transform:uppercase;padding:0.75rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);">Action</th>
+                            <th>Stage</th>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for c in cands %}
-                        <tr style="border-bottom:1px solid var(--border);">
-                            <td style="padding:0.85rem 1.25rem;font-weight:500;color:var(--navy);">{{ c.stage.titre }}</td>
-                            <td style="padding:0.85rem 1.25rem;">
+                        <tr>
+                            <td style="font-weight:500;color:var(--navy);">{{ c.stage.titre }}</td>
+                            <td>
                                 <span class="status-badge status-{{ c.statut }}">
-                                    {% if c.statut == 'acceptee' %}<i class="bi bi-check-circle-fill"></i> Acceptée
-                                    {% elif c.statut == 'refusee' %}<i class="bi bi-x-circle-fill"></i> Refusée
-                                    {% else %}<i class="bi bi-hourglass-split"></i> En attente{% endif %}
+                                    {% if c.statut == 'acceptee' %}<i data-lucide="check-circle-2"></i> Acceptée
+                                    {% elif c.statut == 'refusee' %}<i data-lucide="x-circle"></i> Refusée
+                                    {% else %}<i data-lucide="clock"></i> En attente{% endif %}
                                 </span>
                             </td>
-                            <td style="padding:0.85rem 1.25rem;font-size:0.82rem;color:var(--text-muted);">{{ c.date|date:"d/m/Y" }}</td>
-                            <td style="padding:0.85rem 1.25rem;">
+                            <td style="color:var(--text-3);font-size:0.82rem;">{{ c.date|date:"d/m/Y" }}</td>
+                            <td>
                                 {% if c.statut == 'en_attente' %}
                                 <a href="{% url 'annuler_postulation' c.stage.id %}"
                                    onclick="return confirm('Annuler cette candidature ?')"
-                                   style="background:#FEE2E2;color:#DC2626;border:none;border-radius:7px;padding:0.3rem 0.85rem;font-size:0.8rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:0.3rem;transition:all 0.2s;">
-                                    <i class="bi bi-trash"></i> Annuler
+                                   class="btn btn-danger btn-sm">
+                                    <i data-lucide="trash-2"></i> Annuler
                                 </a>
                                 {% else %}
-                                    <span style="color:var(--text-muted);font-size:0.8rem;">—</span>
+                                <span style="color:var(--text-3);font-size:0.8rem;">—</span>
                                 {% endif %}
                             </td>
                         </tr>
@@ -206,8 +253,8 @@
                 </table>
             </div>
             {% else %}
-            <div style="text-align:center;padding:2rem;color:var(--text-muted);font-size:0.875rem;">
-                <i class="bi bi-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+            <div class="empty-cand">
+                <i data-lucide="inbox"></i>
                 Vous n'avez pas encore postulé.
                 <a href="{% url 'liste_stages' %}" style="color:var(--gold);font-weight:600;text-decoration:none;"> Voir les offres →</a>
             </div>
@@ -215,19 +262,19 @@
             {% endwith %}
         </div>
 
-        <!-- Edit Form -->
+        <!-- Edit form -->
         <div class="edit-card">
             <div class="edit-card-header">
-                <i class="bi bi-pencil-square" style="color:var(--gold)"></i>
+                <i data-lucide="pencil"></i>
                 <h2>Modifier mes informations</h2>
             </div>
             <div class="edit-card-body">
-                <form method="POST" enctype="multipart/form-data" class="ih-form">
+                <form method="POST" enctype="multipart/form-data" class="dj-form">
                     {% csrf_token %}
                     {{ form.as_p }}
-                    <div style="text-align:right;margin-top:1.5rem;">
+                    <div style="text-align:right;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);">
                         <button type="submit" class="btn-save">
-                            <i class="bi bi-floppy2"></i> Sauvegarder
+                            <i data-lucide="save"></i> Sauvegarder
                         </button>
                     </div>
                 </form>
@@ -237,4 +284,5 @@
     </div>
 </div>
 
+<script>lucide.createIcons();</script>
 {% endblock %}
